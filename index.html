@@ -32,18 +32,15 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
 /* TEMPORARIO-INICIO */
 #temp{background:var(--card);border:2px solid var(--acento);border-radius:16px;padding:14px;margin-bottom:24px;box-shadow:var(--sombra)}
 #temp h2{margin:0 0 4px;font-size:20px;text-transform:none;letter-spacing:0;color:var(--txt)}
-#temp .sub{color:var(--sub);font-size:14px;margin:0 0 12px}
-#palco{position:relative;background:#000;border-radius:12px;overflow:hidden}
-#palco .v{position:relative;width:100%;aspect-ratio:16/9}
-#palco .v>*{position:absolute;inset:0;width:100%;height:100%;border:0}
-#leg{min-height:4.6em;background:#000;color:#fff;font-size:21px;line-height:1.35;font-weight:600;padding:12px 16px;text-align:center;display:flex;align-items:center;justify-content:center}
-#leg b{color:#ffd400}
-#palco:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
-#palco:fullscreen .v{flex:1;aspect-ratio:auto}
-#palco:fullscreen #leg{font-size:30px}
+#temp .sub{color:var(--sub);font-size:15px;margin:0 0 12px}
+#tranca{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#senha{font-size:20px;padding:10px 12px;border-radius:10px;border:1px solid var(--borda);background:var(--bg);color:var(--txt);width:10em;letter-spacing:.15em}
+#estado{color:var(--sub);font-size:15px;margin-top:8px;min-height:1.4em}
+#estado.erro{color:#dc2626;font-weight:650}
+#vid{width:100%;border-radius:12px;background:#000;display:none}
 .botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.botoes button{background:var(--bg);color:var(--txt);border:1px solid var(--borda);border-radius:10px;padding:9px 12px;font-size:15px;cursor:pointer}
-.botoes button.grande{background:var(--acento);color:#fff;border-color:var(--acento);font-weight:650}
+.botoes button,#abrir{background:var(--bg);color:var(--txt);border:1px solid var(--borda);border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer}
+#abrir{background:var(--acento);color:#fff;border-color:var(--acento);font-weight:650}
 /* TEMPORARIO-FIM */
 </style>
 </head>
@@ -55,10 +52,12 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
 </header>
 <!-- TEMPORARIO-INICIO -->
 <section id="temp">
-  <h2>🎬 GTA 6 · Sala do Ritual (legenda em português)</h2>
-  <p class="sub">Aperte ▶ no vídeo. A legenda em português aparece na faixa preta, embaixo do vídeo. Para ver grande, use o botão <b>Tela cheia com legenda</b> (a tela cheia do YouTube esconde a legenda).</p>
-  <div id="palco"><div class="v"><div id="yt"></div></div><div id="leg">Aperte ▶ para começar.</div></div>
-  <div class="botoes" id="passos"><button class="grande" id="cheia">⛶ Tela cheia com legenda</button></div>
+  <h2>🎬 GTA 6 · Sala do Ritual (legendado em português)</h2>
+  <p class="sub">1) Digite a senha e aperte <b>Abrir</b>. 2) Espere baixar (uns 45 MB). 3) Aperte ▶. A legenda em português já está no vídeo, no alto da tela, e continua aparecendo em tela cheia.</p>
+  <div id="tranca"><input id="senha" type="password" inputmode="numeric" autocomplete="off" placeholder="senha" aria-label="Senha"><button id="abrir">Abrir</button></div>
+  <div id="estado"></div>
+  <video id="vid" controls playsinline preload="auto"></video>
+  <div class="botoes" id="passos" hidden></div>
 </section>
 <!-- TEMPORARIO-FIM -->
 <input id="busca" type="search" placeholder="Procurar página…" aria-label="Procurar página">
@@ -145,39 +144,57 @@ document.getElementById('tema').addEventListener('click', () => {
 </script>
 <!-- TEMPORARIO-INICIO -->
 <script>
-const CUES = [[0, 6, "Este vídeo mostra como abrir a SALA DO RITUAL, na cabana do Lago Tallaloko. Dica: pause quando quiser ler com calma."], [6, 12, "No começo ele mostra o FINAL (a sala já aberta). Depois ele volta ao início e mostra tudo, passo a passo."], [12, 17, "PASSO 1 de 6: ir até a instalação no fundo do mar. Vá de barco (ou helicóptero) até o mar."], [17, 23, "No mapa: o ponto fica no mar, à ESQUERDA (oeste) da base militar \"Mile Zero Air Station\", no sul do mapa."], [23, 30, "Ele pula na água com a roupa de mergulho. Lembre: a roupa se veste na traseira de um barco que tem o equipamento."], [30, 37, "Para descer, segure R1. Nade até a construção no fundo do mar e entre POR BAIXO dela."], [37, 46, "Dentro aparece escrito \"Underwater Research Facility\" (Instalação de Pesquisa Submarina). Lá dentro dá para andar normalmente."], [46, 58, "Ande pelos corredores até achar a mesa com o laptop (computador portátil). Aperte o botão que aparece na tela para usar."], [58, 66, "PASSO 2 de 6: ler o e-mail. No laptop, aperte R1 para ir à aba de e-mails."], [66, 76, "Há vários e-mails da \"Burg Industries\". Ele vai lendo um por um. O importante é o e-mail da ZANDA BURG."], [76, 90, "Desça até o FIM da página do e-mail da Zanda Burg. Lá embaixo tem um poema de 4 linhas."], [90, 95, "Este poema é a pista. São 4 linhas. Cada linha vai virar 1 número do código."], [95, 100, "Linha 1: DOURADO (o pai do desejo). Linha 2: BRONZE (a entrada da harmonia)."], [100, 107, "Linha 3: PRETO (o sino que honra os mortos). Linha 4: VERDE (o cavalo temido por todos)."], [107, 113, "Quando o jogo pedir, tire FOTO do e-mail (botão X no PS5). Isso conta como \"e-mail lido\"."], [113, 120, "PASSO 3 de 6: ir à loja \"Poppers Convenience Store\", em Watson Bay. Ele marca a loja no mapa."], [120, 126, "Dê a volta na loja e entre pela PORTA DOS FUNDOS. A placa na porta diz \"Employees Only\" (só funcionários)."], [126, 134, "Na salinha dos fundos tem uma mesa com computador. Use o computador."], [134, 142, "Abra os e-mails e procure o e-mail do MARCUS FIELDING. Esse e-mail tem uma tabela de desenhos."], [142, 150, "A tabela é o \"tradutor\": cada desenho = um número (o número aparece ao lado do desenho). Tire FOTO da tabela."], [150, 156, "PASSO 4 de 6: visitar os 4 lugares do poema. Em cada lugar há um desenho. Compare o desenho com a tabela."], [156, 164, "Lugar 1 (DOURADO): uma ilhazinha no meio da baía, entre Vice City e Vice Beach. Ele marca no mapa."], [164, 177, "Lá há um monumento alto com estátuas douradas. O desenho dele, pela tabela, vale 7.  1º número = 7."], [177, 187, "Lugar 2 (BRONZE): ele marca outro ponto no mapa. Outro vídeo diz que é a Dalton Island."], [187, 198, "Desça a escada da praça redonda. No fundo há uma porta grande, chamada \"Big Entrance\" (Entrada Grande)."], [198, 215, "Na parede, ao lado da porta, há desenhos. Ele escaneia com o app WAINK do celular. Vale 3.  2º número = 3."], [215, 225, "Lugar 3 (PRETO): as ruínas do Anfiteatro Tallaloko, na floresta do condado de Lummox (\"Lummox County\")."], [225, 236, "No mapa, fica no meio do Lummox County, perto do Lago Tallaloko. Procure uma torre de pedra com um sino em cima."], [236, 256, "A torre do sino tem um desenho riscado na pedra. Pela tabela, ele vale 0.  3º número = 0."], [256, 273, "Ele sobe na torre e escaneia o sino com o WAINK. Você pode fazer igual."], [273, 284, "Lugar 4 (VERDE): uma estátua de cavalo verde, ao norte do Kelly County. Ele marca no mapa."], [284, 292, "A estátua tem cavalos em volta e um desenho na base. Vale 4.  4º número = 4."], [292, 300, "Juntando na ordem do poema: 7 (dourado), 3 (bronze), 0 (preto), 4 (verde) = CÓDIGO 7304."], [300, 314, "PASSO 5 de 6: ir à cabana, a oeste (à esquerda) do Lago Tallaloko. Ele marca o ponto como destino (\"Destination\")."], [314, 320, "Entre na cabana e suba até o 2º andar. Ali tem uma porta com um teclado na parede."], [320, 328, "Digite 7, 3, 0, 4 no teclado. A tela do teclado fica verde e a porta abre."], [328, 342, "PASSO 6 de 6: esta é a SALA DO RITUAL. É escura, com velas no chão e um círculo desenhado no chão."], [342, 358, "Nas paredes há bandeiras com os mesmos desenhos. Segundo os guias, também há um cofre com dinheiro nesta sala."], [358, 376, "Ande pela sala até aparecer o botão para pegar a FACA TALLALOKO. Em inglês aparece \"Cursed Knife\" (faca amaldiçoada)."], [376, 392, "A faca também tem os mesmos desenhos. Ela fica com você para sempre."], [392, 404, "No fim ele pergunta: \"Será que acabou, ou tem mais?\" Ainda não se sabe. O mistério pode continuar."], [404, 412, "RESUMO: e-mail no mar → e-mail na loja → 4 desenhos (7, 3, 0, 4) → cabana → código 7304."]];
-const PASSOS = [[12, "PASSO 1 de 6"], [58, "PASSO 2 de 6"], [113, "PASSO 3 de 6"], [150, "PASSO 4 de 6"], [300, "PASSO 5 de 6"], [328, "PASSO 6 de 6"]];
-let player = null;
-function onYouTubeIframeAPIReady() {
-  player = new YT.Player('yt', { videoId: 'bgX_osam5iU', playerVars: { rel: 0, playsinline: 1, cc_load_policy: 0, fs: 0 } });
-}
-const leg = document.getElementById('leg');
-let ultimo = -2;
-setInterval(() => {
-  if (!player || !player.getCurrentTime) return;
-  const t = player.getCurrentTime();
-  const i = CUES.findIndex(c => t >= c[0] && t < c[1]);
-  if (i === ultimo) return;
-  ultimo = i;
-  if (i < 0) { leg.textContent = ''; return; }
-  const x = CUES[i][2];
-  const m = x.match(/^(PASSO \d de \d:)(.*)$/);
-  leg.textContent = '';
-  if (m) { const b = document.createElement('b'); b.textContent = m[1]; leg.appendChild(b); leg.appendChild(document.createTextNode(m[2])); }
-  else leg.textContent = x;
-}, 200);
-const caixa = document.getElementById('passos');
-PASSOS.forEach(([t, nome]) => {
-  const b = document.createElement('button');
-  b.textContent = '▶ ' + nome.replace('PASSO', 'Passo');
-  b.onclick = () => { if (player && player.seekTo) { player.seekTo(t, true); player.playVideo(); } };
-  caixa.appendChild(b);
-});
-document.getElementById('cheia').onclick = () => {
-  const p = document.getElementById('palco');
-  if (document.fullscreenElement) document.exitFullscreen(); else if (p.requestFullscreen) p.requestFullscreen(); else if (p.webkitRequestFullscreen) p.webkitRequestFullscreen();
-};
-const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+(() => {
+  const PASSOS = [[12, "PASSO 1 de 6"], [58, "PASSO 2 de 6"], [113, "PASSO 3 de 6"], [150, "PASSO 4 de 6"], [300, "PASSO 5 de 6"], [328, "PASSO 6 de 6"]];
+  const est = document.getElementById('estado'), vid = document.getElementById('vid'), campo = document.getElementById('senha');
+  const msg = (t, erro) => { est.textContent = t; est.className = erro ? 'erro' : ''; };
+  let dados = null;
+  async function baixar() {
+    if (dados) return dados;
+    const r = await fetch('ritual/video.bin', { cache: 'force-cache' });
+    if (!r.ok) throw new Error('download');
+    const total = +r.headers.get('content-length') || 0, partes = []; let n = 0;
+    const leitor = r.body.getReader();
+    for (;;) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      partes.push(value); n += value.length;
+      msg('Baixando o vídeo... ' + (total ? Math.round(n * 100 / total) + '%' : Math.round(n / 1048576) + ' MB'));
+    }
+    const b = new Uint8Array(n); let p = 0; for (const x of partes) { b.set(x, p); p += x.length; }
+    return dados = b;
+  }
+  async function abrir() {
+    const senha = campo.value.trim();
+    if (!senha) { msg('Digite a senha primeiro.', true); return; }
+    try {
+      const b = await baixar();
+      msg('Abrindo o vídeo...');
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+      const chave = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(4, 20), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const mp4 = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(20, 32) }, chave, b.slice(32));
+      vid.src = URL.createObjectURL(new Blob([mp4], { type: 'video/mp4' }));
+      vid.style.display = 'block';
+      document.getElementById('tranca').hidden = true;
+      document.getElementById('passos').hidden = false;
+      try { localStorage.setItem('ritual-senha', senha); } catch (e) {}
+      msg('Pronto! Aperte ▶ no vídeo. Os botões embaixo pulam direto para cada passo.');
+    } catch (e) {
+      if (e && e.message === 'download') msg('Não consegui baixar o vídeo. Confira a internet e tente de novo.', true);
+      else { msg('Senha errada. Tente de novo.', true); try { localStorage.removeItem('ritual-senha'); } catch (x) {} }
+    }
+  }
+  document.getElementById('abrir').onclick = abrir;
+  campo.addEventListener('keydown', e => { if (e.key === 'Enter') abrir(); });
+  const caixa = document.getElementById('passos');
+  PASSOS.forEach(([t, nome]) => {
+    const b = document.createElement('button');
+    b.textContent = '▶ ' + nome.replace('PASSO', 'Passo');
+    b.onclick = () => { vid.currentTime = t; vid.play(); };
+    caixa.appendChild(b);
+  });
+  try { const s = localStorage.getItem('ritual-senha'); if (s) { campo.value = s; abrir(); } } catch (e) {}
+})();
 </script>
 <!-- TEMPORARIO-FIM -->
 </body>
