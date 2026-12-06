@@ -75,6 +75,8 @@ const CONHECIDAS = {
   'mods-switch':         ['🧩', 'Motor de Mods do Switch', 'Ideias de mods de jogabilidade e como ativar cada um.', 'Jogos'],
   'nintendo-github':     ['🍄', 'Nintendo no GitHub', 'Guia explicado dos projetos Nintendo no GitHub (modo Tinder).', 'Jogos'],
   'bg2-mods':            ['🐉', "Mods do Baldur's Gate 2", 'Todos os mods do BG2 explicados: escolha os que você quer.', 'Jogos'],
+  'bg2-mods/pecas':      ['⚙️', 'BG2: as 21 escolhas grandes', 'Os ajustes que mudam muito o jogo: A ou B, com a minha opinião ⭐.', 'Jogos'],
+  'bg2-mods/rostos':     ['🖼️', 'BG2: rostos dos companheiros', 'Escolha o retrato de cada companheiro.', 'Jogos'],
   'gta6-missoes':        ['🌴', 'GTA VI · Guia de Leonida', 'Missões secundárias, armas únicas, carros raros e vídeos.', 'Jogos'],
   'sunless-skies-guia':  ['🚂', 'Sunless Skies · Guia de Comércio', 'Onde comprar e vender, encomendas, exploração e mapa (sem spoiler).', 'Jogos'],
   'dawnwalker-guia':     ['🩸', 'The Blood of Dawnwalker · Guia', 'Guia completo: prólogo, Corte, aliados, finais, chefes e troféus.', 'Jogos'],
@@ -131,6 +133,9 @@ fetch(`https://api.github.com/users/${USUARIO}/repos?per_page=100`)
     const itens = com.map(r => CONHECIDAS[r.name]
       ? { nome: r.name, info: CONHECIDAS[r.name], grupo: CONHECIDAS[r.name][3] }
       : { nome: r.name, info: ['✨', r.name.replace(/-/g, ' '), r.description || 'Página nova.'], grupo: 'Outras', novo: true });
+    // páginas de dentro de outra (ex.: bg2-mods/pecas) não aparecem no GitHub: entram se a página-mãe existir
+    Object.entries(CONHECIDAS).filter(([n]) => n.includes('/') && itens.some(x => x.nome === n.split('/')[0]))
+      .forEach(([nome, info]) => itens.push({ nome, info, grupo: info[3] }));
     if (itens.length) montar(itens);
   })
   .catch(() => { document.getElementById('rodape').textContent = 'Sem conexão com o GitHub agora: mostrando a lista salva.'; });
