@@ -82,6 +82,7 @@ const CONHECIDAS = {
   'dawnwalker-guia':     ['🩸', 'The Blood of Dawnwalker · Guia', 'Guia completo: prólogo, Corte, aliados, finais, chefes e troféus.', 'Jogos'],
   'piadas':              ['😂', 'Avalie as piadas', 'Notas para as piadas das traduções humoradas.', 'Traduções'],
   'triagem-chamados-ia': ['🤖', 'Triagem com IA', 'Triagem e atendimento de chamados com IA.', 'Projetos'],
+  'alderyn-vitrine/atelie.html': ['🎨', 'Ateliê do Alderyn', 'Os desenhos do T7: dê nota e o voto pelo celular.', 'Projetos'],
   'estante-pc-capas':    ['🖼️', 'Capas da Estante do PC', 'Depósito das capas usadas na Estante do PC.', 'Bastidores'],
 };
 const ORDEM = ['Jogos', 'Traduções', 'Projetos', 'Outras', 'Bastidores'];
@@ -89,7 +90,7 @@ const IGNORAR = new Set(['luisgabriel102.github.io']);
 
 function cartao(nome, info, novo) {
   const [ic, t, d] = info;
-  const url = BASE + nome + '/';
+  const url = BASE + nome + (nome.endsWith('.html') ? '' : '/');   // pagina solta (ex.: atelie.html) fica sem barra no fim
   const a = document.createElement('a');
   a.className = 'c'; a.href = url; a.dataset.busca = (t + ' ' + d + ' ' + nome).toLowerCase();
   a.innerHTML = `<div class="ic">${ic}</div><div><div class="t"></div><div class="d"></div><div class="u"></div></div>`;
