@@ -106,6 +106,14 @@ function cartao(nome, info, novo) {
 function montar(itens) {
   const lista = document.getElementById('lista');
   lista.innerHTML = '';
+  // o que tem o selo "novo" aparece primeiro, no topo, pra ser achado sem rolar a pagina (07/12: a rodada 6 ficou la embaixo)
+  const novos = itens.filter(x => x.novo);
+  if (novos.length) {
+    const sec = document.createElement('section'); sec.dataset.grupo = 'Novidades'; sec.className = 'novidades';
+    sec.innerHTML = `<h2>🆕 Novidades</h2><div class="grade"></div>`;
+    novos.forEach(x => sec.querySelector('.grade').appendChild(cartao(x.nome, x.info, x.novo)));
+    lista.appendChild(sec);
+  }
   for (const g of ORDEM) {
     const doGrupo = itens.filter(x => x.grupo === g);
     if (!doGrupo.length) continue;
