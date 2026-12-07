@@ -83,6 +83,7 @@ const CONHECIDAS = {
   'piadas':              ['😂', 'Avalie as piadas', 'Notas para as piadas das traduções humoradas.', 'Traduções'],
   'triagem-chamados-ia': ['🤖', 'Triagem com IA', 'Triagem e atendimento de chamados com IA.', 'Projetos'],
   'alderyn-vitrine/atelie.html': ['🎨', 'Ateliê do Alderyn', 'Os desenhos do T7: dê nota e o voto pelo celular.', 'Projetos'],
+  'alderyn-vitrine/atelie.html?v=6#r6': ['⚔️', 'Ateliê: rodada 6, o golpe', 'O herói de hoje se mexendo: o preparo, o parado e o golpe. Dê as notas e o voto.', 'Projetos', 'novo'],
   'estante-pc-capas':    ['🖼️', 'Capas da Estante do PC', 'Depósito das capas usadas na Estante do PC.', 'Bastidores'],
 };
 const ORDEM = ['Jogos', 'Traduções', 'Projetos', 'Outras', 'Bastidores'];
@@ -90,7 +91,7 @@ const IGNORAR = new Set(['luisgabriel102.github.io']);
 
 function cartao(nome, info, novo) {
   const [ic, t, d] = info;
-  const url = BASE + nome + (nome.endsWith('.html') ? '' : '/');   // pagina solta (ex.: atelie.html) fica sem barra no fim
+  const url = BASE + nome + (nome.includes('.html') ? '' : '/');   // pagina solta (ex.: atelie.html, atelie.html?v=6#r6) fica sem barra no fim
   const a = document.createElement('a');
   a.className = 'c'; a.href = url; a.dataset.busca = (t + ' ' + d + ' ' + nome).toLowerCase();
   a.innerHTML = `<div class="ic">${ic}</div><div><div class="t"></div><div class="d"></div><div class="u"></div></div>`;
@@ -124,7 +125,7 @@ function filtrar() {
   });
 }
 
-const fixos = () => Object.entries(CONHECIDAS).map(([nome, info]) => ({ nome, info, grupo: info[3] }));
+const fixos = () => Object.entries(CONHECIDAS).map(([nome, info]) => ({ nome, info, grupo: info[3], novo: info[4] === 'novo' }));
 montar(fixos());   // aparece na hora; depois confere no GitHub
 
 fetch(`https://api.github.com/users/${USUARIO}/repos?per_page=100`)
@@ -136,7 +137,7 @@ fetch(`https://api.github.com/users/${USUARIO}/repos?per_page=100`)
       : { nome: r.name, info: ['✨', r.name.replace(/-/g, ' '), r.description || 'Página nova.'], grupo: 'Outras', novo: true });
     // páginas de dentro de outra (ex.: bg2-mods/pecas) não aparecem no GitHub: entram se a página-mãe existir
     Object.entries(CONHECIDAS).filter(([n]) => n.includes('/') && itens.some(x => x.nome === n.split('/')[0]))
-      .forEach(([nome, info]) => itens.push({ nome, info, grupo: info[3] }));
+      .forEach(([nome, info]) => itens.push({ nome, info, grupo: info[3], novo: info[4] === 'novo' }));
     if (itens.length) montar(itens);
   })
   .catch(() => { document.getElementById('rodape').textContent = 'Sem conexão com o GitHub agora: mostrando a lista salva.'; });
