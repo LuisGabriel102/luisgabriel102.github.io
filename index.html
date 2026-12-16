@@ -147,7 +147,7 @@ fetch(`https://api.github.com/users/${USUARIO}/repos?per_page=100`)
   .then(repos => {
     const com = repos.filter(r => r.has_pages && !IGNORAR.has(r.name.toLowerCase()));
     const itens = com.map(r => CONHECIDAS[r.name]
-      ? { nome: r.name, info: CONHECIDAS[r.name], grupo: CONHECIDAS[r.name][3] }
+      ? { nome: r.name, info: CONHECIDAS[r.name], grupo: CONHECIDAS[r.name][3], novo: CONHECIDAS[r.name][4] === 'novo' }
       : { nome: r.name, info: ['✨', r.name.replace(/-/g, ' '), r.description || 'Página nova.'], grupo: 'Outras', novo: true });
     // páginas de dentro de outra (ex.: bg2-mods/pecas) não aparecem no GitHub: entram se a página-mãe existir
     Object.entries(CONHECIDAS).filter(([n]) => n.includes('/') && itens.some(x => x.nome === n.split('/')[0]))
