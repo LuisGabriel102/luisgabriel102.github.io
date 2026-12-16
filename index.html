@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central</title>
 <meta name="description" content="Todas as páginas do LuisGabriel102 no GitHub, num lugar só.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#c2410c">
 <style>
 :root{--bg:#f4f1ea;--card:#fffdf8;--txt:#1f1d1a;--sub:#6b665d;--borda:#e3ddd0;--acento:#c2410c;--sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){--bg:#15161a;--card:#1e2026;--txt:#ecebe7;--sub:#9a9890;--borda:#2c2f36;--acento:#fb923c;--sombra:0 1px 2px rgba(0,0,0,.4)}}
@@ -16,6 +19,8 @@ main{max-width:880px;margin:0 auto;padding:28px 16px 48px}
 header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
 h1{margin:0;font-size:30px;letter-spacing:-.02em}
 header p{margin:4px 0 0;color:var(--sub)}
+#instalar{background:var(--acento);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:650;cursor:pointer}
+.acoes{display:flex;gap:8px;align-items:center}
 #tema{background:var(--card);color:var(--txt);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:18px;cursor:pointer}
 #busca{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--borda);background:var(--card);color:var(--txt);font-size:16px;margin-bottom:22px}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--sub);margin:26px 0 10px}
@@ -48,7 +53,7 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
 <main>
 <header>
   <div><h1>🧭 Central</h1><p>Todas as páginas, num lugar só.</p></div>
-  <button id="tema" title="Trocar tema" aria-label="Trocar tema">🌓</button>
+  <div class="acoes"><button id="instalar" hidden>📲 Instalar app</button><button id="tema" title="Trocar tema" aria-label="Trocar tema">🌓</button></div>
 </header>
 <!-- TEMPORARIO-INICIO -->
 <section id="temp">
@@ -90,9 +95,16 @@ const CONHECIDAS = {
   'alderyn-vitrine/atelie.html?v=7#r7': ['🧍', 'Ateliê: rodada 6, a certa (o desenho)', 'O novo herói parado, desenhado por cima do de hoje. Você decidiu: o herói de hoje fica.', 'Projetos'],
   'alderyn-vitrine/atelie.html?v=6#r6': ['⚔️', 'Ateliê: rodada 6, o golpe (parada)', 'A animação que veio antes da hora. Fica guardada; o voto é opcional.', 'Projetos'],
   'notas-de-videos':     ['🎬', 'Minhas notas de vídeos e músicas', 'Dê nota aos vídeos do YouTube e separe as músicas da esteira e do pedal, com a capa de cada uma.', 'YouTube', 'novo'],
+  'estante-filmes':      ['🍿', 'Estante de filmes', '100 filmes pra ver em família, com capa, onde assistir e se vale a pena.', 'YouTube'],
+  'curtidos':            ['💜', 'Por que eu curti?', 'Os motivos de cada vídeo curtido no YouTube.', 'YouTube'],
+  'ciclos':              ['🛡️', 'Legado: escolher as classes', 'A tela de criação do jogo: as 10 classes e quais trocar.', 'Projetos'],
+  'alderyn-vitrine':     ['🎞️', 'Vitrine do laboratório de animação', 'Uma semana, um tema por dia (01 a 08/12).', 'Projetos'],
+  'precos-pc':           ['💸', 'Preços do PC', 'Os preços das peças do PC.', 'Compras'],
   'estante-pc-capas':    ['🖼️', 'Capas da Estante do PC', 'Depósito das capas usadas na Estante do PC.', 'Bastidores'],
 };
-const ORDEM = ['Jogos', 'YouTube', 'Traduções', 'Projetos', 'Outras', 'Bastidores'];
+const ORDEM = ['Jogos', 'YouTube', 'Traduções', 'Projetos', 'Compras', 'Outras', 'Bastidores'];
+// o nome que aparece na tela (o grupo da lista continua o mesmo: 'Projetos', 'Jogos'...)
+const GRUPO_NOME = { Jogos: '🎮 Jogos', YouTube: '🎬 Filmes e YouTube', 'Traduções': '🌐 Traduções', Projetos: '🛠️ Projetos', Compras: '🛒 Compras', Outras: '✨ Outras', Bastidores: '🗂️ Bastidores' };
 const IGNORAR = new Set(['luisgabriel102.github.io']);
 
 function cartao(nome, info, novo) {
@@ -120,10 +132,10 @@ function montar(itens) {
     lista.appendChild(sec);
   }
   for (const g of ORDEM) {
-    const doGrupo = itens.filter(x => x.grupo === g);
+    const doGrupo = itens.filter(x => (ORDEM.includes(x.grupo) ? x.grupo : 'Outras') === g);   // grupo desconhecido não some: vai pra Outras
     if (!doGrupo.length) continue;
     const sec = document.createElement('section'); sec.dataset.grupo = g;
-    sec.innerHTML = `<h2>${g}</h2><div class="grade"></div>`;
+    sec.innerHTML = `<h2>${GRUPO_NOME[g] || g}</h2><div class="grade"></div>`;
     doGrupo.forEach(x => sec.querySelector('.grade').appendChild(cartao(x.nome, x.info, x.novo)));
     lista.appendChild(sec);
   }
@@ -157,6 +169,19 @@ fetch(`https://api.github.com/users/${USUARIO}/repos?per_page=100`)
   .catch(() => { document.getElementById('rodape').textContent = 'Sem conexão com o GitHub agora: mostrando a lista salva.'; });
 
 document.getElementById('busca').addEventListener('input', filtrar);
+
+// app: funciona sem internet e pode ser instalada na tela inicial
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/central-sw.js', { scope: '/' }).catch(() => {});
+let pedidoInstalar = null;
+const btnInstalar = document.getElementById('instalar');
+const ehApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; if (!ehApp()) btnInstalar.hidden = false; });
+btnInstalar.addEventListener('click', () => {
+  if (!pedidoInstalar) return;
+  pedidoInstalar.prompt();
+  pedidoInstalar.userChoice.finally(() => { pedidoInstalar = null; btnInstalar.hidden = true; });
+});
+addEventListener('appinstalled', () => { btnInstalar.hidden = true; });
 const raiz = document.documentElement;
 try { const t = localStorage.getItem('tema'); if (t) raiz.dataset.tema = t; } catch (e) {}
 document.getElementById('tema').addEventListener('click', () => {
